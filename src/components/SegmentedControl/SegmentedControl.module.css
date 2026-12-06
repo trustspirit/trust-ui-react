@@ -29,8 +29,9 @@
   position: absolute;
   top: 3px;
   bottom: 3px;
-  /* width set inline (1 segment width); transform set inline */
-  width: calc((100% - 6px) / var(--tui-seg-count, 1));
+  /* 절대 위치의 기준은 트랙의 padding box 라 3px 패딩과 2px gap 을 직접 빼야 세그먼트 칸과 겹친다. */
+  inset-inline-start: 3px;
+  width: calc((100% - 6px - (var(--tui-seg-count, 1) - 1) * 2px) / var(--tui-seg-count, 1));
   border-radius: var(--tui-radius-full);
   background-color: var(--tui-sheet);
   /* --tui-field 과 --tui-sheet 은 명도 차가 한 단계뿐이라 채움만으로는
